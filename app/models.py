@@ -163,7 +163,7 @@ class User(PaginatedAPIMixin, UserMixin, db.Model):
             self.following.select().subquery())
         return db.session.scalar(query)
 
-    def following_posts(self):
+    def timeline_posts(self):
         Author = so.aliased(User)
         Follower = so.aliased(User)
         return (
